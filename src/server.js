@@ -35,6 +35,7 @@ const handleStatic = async (req, res) => {
 
         res.writeHead(200, { 'Content-type': getContentType(filePath) });
         res.end(data);
+        return true;
     } catch(err) {
         return false;
     }
