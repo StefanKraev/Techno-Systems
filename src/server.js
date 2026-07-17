@@ -52,6 +52,18 @@ const server = http.createServer(async (req, res) => {
     const isStatic = await handleStatic(req, res);
     if(isStatic) return;
 
+    if(req.method === 'POST' && req.url === '/login')
+    {
+        let body = '';
+        req.on('data', chunk => { body += chunk.toString(); });
+        req.on('end', async () => {
+            console.log("Данни от формата:", body);
+            
+            res.end("Данните бяха получени!");
+        });
+        return;
+    }
+
     const url = req.url === '/' ? '/' : req.url.replace(/\/$/, "");
     const pageFile = routes[url] || '404.html';
 
