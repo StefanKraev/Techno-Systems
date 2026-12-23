@@ -1,4 +1,3 @@
 {
-    "/": "index.html",
-    "/login": "login.html"
+    "/": "index.html"
 }
