@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+    tools { nodejs 'node24' }
+    stages {
+        stage('Install') { steps { sh 'npm ci' } }
+        stage('Lint')    { steps { sh 'npm run lint' } }
+        stage('Test')    { steps { sh 'npm test' } }
+        stage('Build image') {
+            steps { sh 'docker build -t techno-systems:${GIT_COMMIT} .' }
+        }
+        stage('Scan image') {
+            steps {
+                sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 techno-systems:${GIT_COMMIT}'
+            }
+        }
+    }
+}
