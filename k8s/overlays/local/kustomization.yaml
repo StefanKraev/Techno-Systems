@@ -1,0 +1,5 @@
+resources:
+  - ../../base
+images:
+  - name: techno-systems
+    newTag: local

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: techno-systems
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: techno-systems
+  template:
+    metadata:
+      labels:
+        app: techno-systems
+    spec:
+      containers:
+        - name: web
+          image: techno-systems
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet: { path: /health, port: 3000 }
+          livenessProbe:
+            httpGet: { path: /health, port: 3000 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 128Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
