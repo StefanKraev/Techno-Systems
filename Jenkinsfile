@@ -5,6 +5,11 @@ pipeline {
         stage('Install') { steps { sh 'npm ci' } }
         stage('Lint')    { steps { sh 'npm run lint' } }
         stage('Test')    { steps { sh 'npm test' } }
+        stage('SAST') {
+            steps {
+                sh 'tar --exclude=node_modules --exclude=.git -cf - . | docker run --rm -i semgrep/semgrep:1.188.0 sh -c "mkdir -p /src && cd /src && tar -xf - && semgrep scan --config p/javascript --config p/nodejs --error --metrics=off"'
+            }
+        }
         stage('Build image') {
             steps { sh 'docker build -t techno-systems:${GIT_COMMIT} .' }
         }
